@@ -28,7 +28,8 @@ function normalize(entry: unknown, index: number): string {
   }
   const trimmed = entry.trim();
   if (trimmed.startsWith("PLACEHOLDER")) {
-    return trimmed;
+    // Canonical placeholder form: single dashes, no stray whitespace.
+    return trimmed.replace(/\s+/g, "-");
   }
   const match = urlPattern.exec(trimmed);
   if (match === null) {
